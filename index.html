@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142c3d">
+<title>Maintenance Hub</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">🔧</span><div><h1>Maintenance Hub</h1><p>Fault reporting & repair tracking</p></div></div><button class="outline" id="refreshBtn">Refresh</button></header>
+<main>
+<nav class="tabs"><button class="tab active" data-view="report">Report a fault</button><button class="tab" data-view="jobs">View all jobs</button><button class="tab" data-view="manage">Maintenance</button></nav>
+<section id="reportView" class="view">
+  <div class="intro"><span class="eyebrow">STAFF REPORTING</span><h2>Report a maintenance fault</h2><p>Tell us what is wrong and where. Your report will be visible to all staff.</p></div>
+  <form id="reportForm" class="panel">
+    <label>Staff member name<input name="staff_name" maxlength="100" required placeholder="Your name"></label>
+    <label>Fault location<input name="location" maxlength="160" required placeholder="e.g. Kitchen, Room 4, First Floor"></label>
+    <label>Fault details<textarea name="details" rows="4" maxlength="3000" required placeholder="Describe the problem"></textarea></label>
+    <label>Photo (optional)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <p class="hint">Please do not include sensitive personal information in reports.</p>
+    <button class="primary" type="submit">Submit fault report</button><p class="message" id="reportMessage" role="status"></p>
+  </form>
+</section>
+<section id="jobsView" class="view hidden">
+  <div class="intro"><span class="eyebrow">SHARED JOB REGISTER</span><h2>All maintenance jobs</h2><p>Everyone can view reports and the latest repair updates.</p></div>
+  <div class="filters"><input id="search" placeholder="Search job, location or staff…"><select id="statusFilter"><option value="">All statuses</option><option>Reported</option><option>Inspected</option><option>Parts ordered</option><option>Parts arrived</option><option>In progress</option><option>Resolved</option></select></div>
+  <div id="jobList" class="job-list"><div class="empty">Loading jobs…</div></div>
+</section>
+<section id="manageView" class="view hidden">
+  <div class="intro"><span class="eyebrow">AUTHORISED MAINTENANCE</span><h2>Maintenance updates</h2><p>Enter the shared PIN to add progress notes. Your initials and the time are saved with each update.</p></div>
+  <form id="pinForm" class="panel compact"><label>Maintenance PIN<input name="pin" type="password" inputmode="numeric" required autocomplete="current-password" placeholder="Enter shared PIN"></label><button class="primary" type="submit">Unlock updates</button><p class="message" id="pinMessage" role="status"></p></form>
+  <div id="updateArea" class="hidden">
+    <div class="panel"><label>Select job<select id="manageJob"></select></label>
+      <form id="updateForm" class="stack">
+        <label>Your initials (2–5 letters)<input name="initials" required maxlength="5" pattern="[A-Za-z]{2,5}" placeholder="e.g. AB"></label>
+        <label>Update status<select name="status"><option>Inspected</option><option>Parts ordered</option><option>Parts arrived</option><option>In progress</option><option>Resolved</option></select></label>
+        <label>Update notes<textarea name="note" rows="3" required maxlength="2000" placeholder="What has happened? What is the next step?"></textarea></label>
+        <button class="primary" type="submit">Save maintenance update</button><p class="message" id="updateMessage" role="status"></p>
+      </form>
+    </div>
+    <button class="outline" id="lockBtn">Lock maintenance updates</button>
+  </div>
+</section>
+<div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button><div id="detailContent"></div></div></div>
+</main>
+<footer>Maintenance Hub · Shared staff fault register</footer>
+<script src="/app.js"></script>
+</body></html>
