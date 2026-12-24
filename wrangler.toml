@@ -8,7 +8,7 @@ binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "maintenance-hub-db"
+database_name = "maintenance-hub"
 database_id = "d95416e2-2814-4c08-9549-a6fb42f7423e"
 
 [vars]
